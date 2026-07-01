@@ -1,0 +1,65 @@
+#include <stdio.h>
+
+#define MAX 5 // Setting the maximum size of the queue to 5
+
+int queue[MAX];
+int front = -1;
+int rear = -1;
+
+// Function to add an element to the queue
+void enqueue(int x) {
+    // Check if the queue is full
+    if (rear == MAX - 1) {
+        printf("Queue Full! Cannot enqueue %d\n", x);
+    } else {
+        // If the queue is empty, initialize front to 0
+        if (front == -1) {
+            front = 0;
+        }
+        rear++;
+        queue[rear] = x;
+        printf("Enqueued: %d\n", x);
+    }
+}
+
+// Function to remove an element from the queue
+void dequeue() {
+    // Check if the queue is empty
+    if (front == -1 || front > rear) {
+        printf("Queue Empty! Cannot dequeue\n");
+    } else {
+        printf("Dequeued: %d\n", queue[front]);
+        front++;
+        
+        // Reset the queue if it becomes completely empty after dequeueing
+        if (front > rear) {
+            front = -1;
+            rear = -1;
+        }
+    }
+}
+
+// Main function to run the operations requested
+int main() {
+    printf("--- Enqueueing Elements ---\n");
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+    enqueue(40);
+    enqueue(50);
+    
+    // Trying to enqueue one more to demonstrate the "Full" condition
+    enqueue(60); 
+
+    printf("\n--- Dequeueing Elements ---\n");
+    dequeue();
+    dequeue();
+    dequeue();
+    dequeue();
+    dequeue();
+    
+    // Trying to dequeue one more to demonstrate the "Empty" condition
+    dequeue(); 
+
+    return 0;
+}
